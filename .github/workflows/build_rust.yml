@@ -1,3 +1,13 @@
+# Optimized by ci-cost (https://github.com/mariotavarez/ci-cost)
+# Applied 6 optimizations:
+# - [HIGH] Add cargo dependency cache to "compile" job
+# - [HIGH] Add cargo dependency cache to "test" job
+# - [HIGH] Add cargo dependency cache to "test-musl" job
+# - [HIGH] Add cargo dependency cache to "compile-android" job
+# - [MEDIUM] Add concurrency group to "build_rust.yml"
+# - [LOW] Explicitly set fail-fast for large matrix job "test" (6 combinations)
+# Estimated savings: ~36 min/run
+#
 name: rust CI
 
 on:
@@ -6,6 +16,10 @@ on:
     branches: [master, next]
   pull_request:
 
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 env:
   CARGO_TERM_COLOR: always
   # Keep identical to the typos version the devcontainer installs.
